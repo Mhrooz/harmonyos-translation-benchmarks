@@ -4144,6 +4144,89 @@ window.BENCHMARK_DATA = {
           "second_s": 3.205
         }
       ]
+    },
+    "streaming": {
+      "window": {
+        "Mean STT (ms)": [
+          1186,
+          593
+        ],
+        "Mean CPU time (ms)": [
+          3106,
+          1619
+        ],
+        "NNRt calls per replay": [
+          336,
+          192
+        ],
+        "Retries per replay": [
+          5,
+          0
+        ]
+      },
+      "drafts": {
+        "Final segments": [
+          15,
+          17
+        ],
+        "Draft requests": [
+          24,
+          12
+        ],
+        "Submitted audio (s)": [
+          170.97,
+          121.73
+        ]
+      },
+      "prefix": [
+        {
+          "clip": "libri_1462_1",
+          "lead_ms": 44,
+          "wait_ms": 840,
+          "early_ms": 820
+        },
+        {
+          "clip": "libri_1673_1",
+          "lead_ms": 264,
+          "wait_ms": 1132,
+          "early_ms": 822
+        },
+        {
+          "clip": "libri_1919_0",
+          "lead_ms": 273,
+          "wait_ms": 832,
+          "early_ms": 603
+        }
+      ],
+      "replay": [
+        {
+          "clip": "Synthetic (5-utterance mean)",
+          "default_ms": 2327,
+          "adaptive_ms": 2112,
+          "submitted_s": [
+            23.92,
+            23.92
+          ]
+        },
+        {
+          "clip": "libri_1462_1",
+          "default_ms": 2701,
+          "adaptive_ms": 1830,
+          "submitted_s": [
+            10.84,
+            15.84
+          ]
+        },
+        {
+          "clip": "0",
+          "default_ms": 3284,
+          "adaptive_ms": 3261,
+          "submitted_s": [
+            8.76,
+            8.76
+          ]
+        }
+      ]
     }
   }
 };
