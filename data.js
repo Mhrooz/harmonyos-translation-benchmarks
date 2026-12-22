@@ -1989,6 +1989,9 @@ window.BENCHMARK_DATA = {
       "target": "zh",
       "rtf": 0.412,
       "seconds": 5.066,
+      "warmup": false,
+      "load_ms": 0,
+      "piper_load_ms": 0,
       "clip": "0",
       "ms": {
         "stt": 782.003,
@@ -2012,6 +2015,9 @@ window.BENCHMARK_DATA = {
       "target": "zh",
       "rtf": 0.4017,
       "seconds": 5.364,
+      "warmup": false,
+      "load_ms": 0,
+      "piper_load_ms": 0,
       "clip": "0",
       "ms": {
         "stt": 749.875,
@@ -2035,6 +2041,9 @@ window.BENCHMARK_DATA = {
       "target": "zh",
       "rtf": 0.4097,
       "seconds": 5.236,
+      "warmup": false,
+      "load_ms": 0,
+      "piper_load_ms": 0,
       "clip": "0",
       "ms": {
         "stt": 745.994,
@@ -2058,6 +2067,9 @@ window.BENCHMARK_DATA = {
       "target": "zh",
       "rtf": 0.4013,
       "seconds": 5.341,
+      "warmup": false,
+      "load_ms": 0,
+      "piper_load_ms": 0,
       "clip": "0",
       "ms": {
         "stt": 779.217,
@@ -2081,6 +2093,9 @@ window.BENCHMARK_DATA = {
       "target": "zh",
       "rtf": 0.4055,
       "seconds": 5.317,
+      "warmup": false,
+      "load_ms": 0,
+      "piper_load_ms": 0,
       "clip": "0",
       "ms": {
         "stt": 756.502,
@@ -2104,6 +2119,8 @@ window.BENCHMARK_DATA = {
       "mt_runs": 837,
       "decode_steps": 21,
       "target": "zh",
+      "warmup": false,
+      "load_ms": 0,
       "clip": "0",
       "ms": {
         "stt": 767.177,
@@ -2123,6 +2140,8 @@ window.BENCHMARK_DATA = {
       "mt_runs": 763,
       "decode_steps": 19,
       "target": "zh",
+      "warmup": false,
+      "load_ms": 0,
       "clip": "libri_1272_0",
       "ms": {
         "stt": 687.174,
@@ -2142,6 +2161,8 @@ window.BENCHMARK_DATA = {
       "mt_runs": 6146,
       "decode_steps": 158,
       "target": "zh",
+      "warmup": false,
+      "load_ms": 0,
       "clip": "libri_1272_1",
       "ms": {
         "stt": 2214.181,
@@ -2161,6 +2182,8 @@ window.BENCHMARK_DATA = {
       "mt_runs": 726,
       "decode_steps": 18,
       "target": "zh",
+      "warmup": false,
+      "load_ms": 0,
       "clip": "libri_1462_0",
       "ms": {
         "stt": 621.988,
@@ -2180,6 +2203,8 @@ window.BENCHMARK_DATA = {
       "mt_runs": 1059,
       "decode_steps": 27,
       "target": "zh",
+      "warmup": false,
+      "load_ms": 0,
       "clip": "libri_1462_1",
       "ms": {
         "stt": 997.838,
@@ -2199,6 +2224,8 @@ window.BENCHMARK_DATA = {
       "mt_runs": 948,
       "decode_steps": 24,
       "target": "zh",
+      "warmup": false,
+      "load_ms": 0,
       "clip": "libri_1673_0",
       "ms": {
         "stt": 777.584,
@@ -2218,6 +2245,8 @@ window.BENCHMARK_DATA = {
       "mt_runs": 1422,
       "decode_steps": 36,
       "target": "zh",
+      "warmup": false,
+      "load_ms": 0,
       "clip": "libri_1673_1",
       "ms": {
         "stt": 1371.151,
@@ -2237,6 +2266,8 @@ window.BENCHMARK_DATA = {
       "mt_runs": 511,
       "decode_steps": 13,
       "target": "zh",
+      "warmup": false,
+      "load_ms": 0,
       "clip": "libri_174_0",
       "ms": {
         "stt": 444.558,
@@ -2256,6 +2287,8 @@ window.BENCHMARK_DATA = {
       "mt_runs": 474,
       "decode_steps": 12,
       "target": "zh",
+      "warmup": false,
+      "load_ms": 0,
       "clip": "libri_174_1",
       "ms": {
         "stt": 546.997,
@@ -2275,6 +2308,8 @@ window.BENCHMARK_DATA = {
       "mt_runs": 1237,
       "decode_steps": 31,
       "target": "zh",
+      "warmup": false,
+      "load_ms": 0,
       "clip": "libri_1919_0",
       "ms": {
         "stt": 1371.325,
@@ -2294,6 +2329,8 @@ window.BENCHMARK_DATA = {
       "mt_runs": 1089,
       "decode_steps": 27,
       "target": "zh",
+      "warmup": false,
+      "load_ms": 0,
       "clip": "libri_1919_1",
       "ms": {
         "stt": 1237.265,
@@ -2313,6 +2350,8 @@ window.BENCHMARK_DATA = {
       "mt_runs": 252,
       "decode_steps": 6,
       "target": "zh",
+      "warmup": false,
+      "load_ms": 0,
       "clip": "telephone sample",
       "ms": {
         "stt": 346.863,
@@ -2325,5 +2364,1786 @@ window.BENCHMARK_DATA = {
         "sync": 129.171
       }
     }
-  ]
+  ],
+  "optimization": {
+    "source": "Demo README: X90 optimization, Piper NNRt vocoder, scheduling and first playback",
+    "before": [
+      {
+        "stt_runs": 48,
+        "mt_runs": 837,
+        "decode_steps": 21,
+        "target": "zh",
+        "rtf": 0.3998,
+        "seconds": 5.317,
+        "warmup": true,
+        "load_ms": 3848,
+        "piper_load_ms": 3337,
+        "clip": "0",
+        "ms": {
+          "stt": 753.411,
+          "mt": 667.751,
+          "prefill": 37.17,
+          "decode": 630.563,
+          "translation": 1422.681,
+          "client": 10783.75,
+          "cpu": 2564.106,
+          "sync": 445.293,
+          "piper": 2125.649,
+          "piper_cpu": 4281.358
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 837,
+        "decode_steps": 21,
+        "target": "zh",
+        "rtf": 0.412,
+        "seconds": 5.066,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "0",
+        "ms": {
+          "stt": 782.003,
+          "mt": 647.063,
+          "prefill": 42.232,
+          "decode": 604.814,
+          "translation": 1430.779,
+          "client": 3552.82,
+          "cpu": 2596.283,
+          "sync": 445.792,
+          "piper": 2087.301,
+          "piper_cpu": 4188.268
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 837,
+        "decode_steps": 21,
+        "target": "zh",
+        "rtf": 0.4017,
+        "seconds": 5.364,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "0",
+        "ms": {
+          "stt": 749.875,
+          "mt": 635.424,
+          "prefill": 32.58,
+          "decode": 602.828,
+          "translation": 1386.69,
+          "client": 3583.42,
+          "cpu": 2544.24,
+          "sync": 422.707,
+          "piper": 2154.443,
+          "piper_cpu": 4306.795
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 837,
+        "decode_steps": 21,
+        "target": "zh",
+        "rtf": 0.4097,
+        "seconds": 5.236,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "0",
+        "ms": {
+          "stt": 745.994,
+          "mt": 628.908,
+          "prefill": 28.587,
+          "decode": 600.304,
+          "translation": 1376.631,
+          "client": 3563.24,
+          "cpu": 2511.234,
+          "sync": 416.33,
+          "piper": 2145.271,
+          "piper_cpu": 4340.939
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 837,
+        "decode_steps": 21,
+        "target": "zh",
+        "rtf": 0.4013,
+        "seconds": 5.341,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "0",
+        "ms": {
+          "stt": 779.217,
+          "mt": 620.53,
+          "prefill": 28.344,
+          "decode": 592.17,
+          "translation": 1401.373,
+          "client": 3587.71,
+          "cpu": 2583.934,
+          "sync": 416.548,
+          "piper": 2143.153,
+          "piper_cpu": 4310.076
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 837,
+        "decode_steps": 21,
+        "target": "zh",
+        "rtf": 0.4055,
+        "seconds": 5.317,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "0",
+        "ms": {
+          "stt": 756.502,
+          "mt": 612.419,
+          "prefill": 30.738,
+          "decode": 581.662,
+          "translation": 1370.594,
+          "client": 3565.84,
+          "cpu": 2500.333,
+          "sync": 406.887,
+          "piper": 2156.072,
+          "piper_cpu": 4343.575
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      }
+    ],
+    "after": [
+      {
+        "stt_runs": 48,
+        "mt_runs": 699,
+        "decode_steps": 21,
+        "target": "zh",
+        "rtf": 0.3166,
+        "seconds": 5.213,
+        "warmup": true,
+        "load_ms": 3682,
+        "piper_load_ms": 2958,
+        "clip": "0",
+        "ms": {
+          "stt": 718.058,
+          "mt": 340.514,
+          "prefill": 26.418,
+          "decode": 314.078,
+          "translation": 1061.195,
+          "client": 9408.91,
+          "cpu": 2115.676,
+          "sync": 328.965,
+          "piper": 1650.441,
+          "piper_cpu": 3163.371
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 699,
+        "decode_steps": 21,
+        "target": "zh",
+        "rtf": 0.3145,
+        "seconds": 5.284,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "0",
+        "ms": {
+          "stt": 783.117,
+          "mt": 415.873,
+          "prefill": 22.605,
+          "decode": 393.25,
+          "translation": 1201.278,
+          "client": 2915.63,
+          "cpu": 2352.837,
+          "sync": 379.147,
+          "piper": 1661.57,
+          "piper_cpu": 3169.739
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 699,
+        "decode_steps": 21,
+        "target": "zh",
+        "rtf": 0.304,
+        "seconds": 5.352,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "0",
+        "ms": {
+          "stt": 766.544,
+          "mt": 416.745,
+          "prefill": 23.32,
+          "decode": 393.409,
+          "translation": 1185.479,
+          "client": 2865.38,
+          "cpu": 2333.223,
+          "sync": 377.28,
+          "piper": 1627.046,
+          "piper_cpu": 3109.928
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 699,
+        "decode_steps": 21,
+        "target": "zh",
+        "rtf": 0.3035,
+        "seconds": 5.445,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "0",
+        "ms": {
+          "stt": 783.668,
+          "mt": 403.356,
+          "prefill": 20.415,
+          "decode": 382.923,
+          "translation": 1189.359,
+          "client": 2900.84,
+          "cpu": 2345.488,
+          "sync": 366.477,
+          "piper": 1652.464,
+          "piper_cpu": 3136.372
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 699,
+        "decode_steps": 21,
+        "target": "zh",
+        "rtf": 0.3072,
+        "seconds": 5.596,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "0",
+        "ms": {
+          "stt": 790.569,
+          "mt": 403.152,
+          "prefill": 22.948,
+          "decode": 380.186,
+          "translation": 1195.939,
+          "client": 2965.75,
+          "cpu": 2359.599,
+          "sync": 368.684,
+          "piper": 1719.216,
+          "piper_cpu": 3270.568
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 699,
+        "decode_steps": 21,
+        "target": "zh",
+        "rtf": 0.3163,
+        "seconds": 5.312,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "0",
+        "ms": {
+          "stt": 753.509,
+          "mt": 413.72,
+          "prefill": 24.164,
+          "decode": 389.539,
+          "translation": 1169.399,
+          "client": 2893.6,
+          "cpu": 2194.172,
+          "sync": 373.589,
+          "piper": 1680.27,
+          "piper_cpu": 3215.57
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      }
+    ],
+    "translation": {
+      "id": "x90-after-translate",
+      "label": "Whisper Small + MarianMT (optimized)",
+      "family": "marian",
+      "components": [
+        "whisper-small",
+        "marian"
+      ],
+      "source": "x90-after.json",
+      "input_seconds": 6.625,
+      "target": "zh",
+      "runs": [
+        {
+          "iteration": 1,
+          "warmup": true,
+          "npu_runs": 747,
+          "profile": {
+            "wall_ms": 1061.195,
+            "cpu_ms": 2115.676,
+            "cpu_pct": 199.36731703409836,
+            "nnrt_sync_ms": 328.965,
+            "nnrt_sync_pct": 30.99948642803632,
+            "system_cpu_pct": null,
+            "npu_hw_pct": null,
+            "load_ms": 3682,
+            "stages": {
+              "stt": {
+                "wall_ms": 718.058
+              },
+              "mt": {
+                "wall_ms": 340.514
+              },
+              "prefill": {
+                "wall_ms": 26.418
+              },
+              "decode": {
+                "wall_ms": 314.078
+              }
+            }
+          },
+          "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+          "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区",
+          "stt_runs": 48,
+          "mt_runs": 699,
+          "decode_steps": 21
+        },
+        {
+          "iteration": 2,
+          "warmup": false,
+          "npu_runs": 747,
+          "profile": {
+            "wall_ms": 1201.278,
+            "cpu_ms": 2352.837,
+            "cpu_pct": 195.8611578668718,
+            "nnrt_sync_ms": 379.147,
+            "nnrt_sync_pct": 31.561969835458566,
+            "system_cpu_pct": null,
+            "npu_hw_pct": null,
+            "load_ms": 0,
+            "stages": {
+              "stt": {
+                "wall_ms": 783.117
+              },
+              "mt": {
+                "wall_ms": 415.873
+              },
+              "prefill": {
+                "wall_ms": 22.605
+              },
+              "decode": {
+                "wall_ms": 393.25
+              }
+            }
+          },
+          "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+          "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区",
+          "stt_runs": 48,
+          "mt_runs": 699,
+          "decode_steps": 21
+        },
+        {
+          "iteration": 3,
+          "warmup": false,
+          "npu_runs": 747,
+          "profile": {
+            "wall_ms": 1185.479,
+            "cpu_ms": 2333.223,
+            "cpu_pct": 196.81689848575974,
+            "nnrt_sync_ms": 377.28,
+            "nnrt_sync_pct": 31.825110356235747,
+            "system_cpu_pct": null,
+            "npu_hw_pct": null,
+            "load_ms": 0,
+            "stages": {
+              "stt": {
+                "wall_ms": 766.544
+              },
+              "mt": {
+                "wall_ms": 416.745
+              },
+              "prefill": {
+                "wall_ms": 23.32
+              },
+              "decode": {
+                "wall_ms": 393.409
+              }
+            }
+          },
+          "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+          "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区",
+          "stt_runs": 48,
+          "mt_runs": 699,
+          "decode_steps": 21
+        },
+        {
+          "iteration": 4,
+          "warmup": false,
+          "npu_runs": 747,
+          "profile": {
+            "wall_ms": 1189.359,
+            "cpu_ms": 2345.488,
+            "cpu_pct": 197.20605805311936,
+            "nnrt_sync_ms": 366.477,
+            "nnrt_sync_pct": 30.812984136833368,
+            "system_cpu_pct": null,
+            "npu_hw_pct": null,
+            "load_ms": 0,
+            "stages": {
+              "stt": {
+                "wall_ms": 783.668
+              },
+              "mt": {
+                "wall_ms": 403.356
+              },
+              "prefill": {
+                "wall_ms": 20.415
+              },
+              "decode": {
+                "wall_ms": 382.923
+              }
+            }
+          },
+          "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+          "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区",
+          "stt_runs": 48,
+          "mt_runs": 699,
+          "decode_steps": 21
+        },
+        {
+          "iteration": 5,
+          "warmup": false,
+          "npu_runs": 747,
+          "profile": {
+            "wall_ms": 1195.939,
+            "cpu_ms": 2359.599,
+            "cpu_pct": 197.3009492959089,
+            "nnrt_sync_ms": 368.684,
+            "nnrt_sync_pct": 30.82799373546644,
+            "system_cpu_pct": null,
+            "npu_hw_pct": null,
+            "load_ms": 0,
+            "stages": {
+              "stt": {
+                "wall_ms": 790.569
+              },
+              "mt": {
+                "wall_ms": 403.152
+              },
+              "prefill": {
+                "wall_ms": 22.948
+              },
+              "decode": {
+                "wall_ms": 380.186
+              }
+            }
+          },
+          "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+          "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区",
+          "stt_runs": 48,
+          "mt_runs": 699,
+          "decode_steps": 21
+        },
+        {
+          "iteration": 6,
+          "warmup": false,
+          "npu_runs": 747,
+          "profile": {
+            "wall_ms": 1169.399,
+            "cpu_ms": 2194.172,
+            "cpu_pct": 187.6324505151792,
+            "nnrt_sync_ms": 373.589,
+            "nnrt_sync_pct": 31.94709419111869,
+            "system_cpu_pct": null,
+            "npu_hw_pct": null,
+            "load_ms": 0,
+            "stages": {
+              "stt": {
+                "wall_ms": 753.509
+              },
+              "mt": {
+                "wall_ms": 413.72
+              },
+              "prefill": {
+                "wall_ms": 24.164
+              },
+              "decode": {
+                "wall_ms": 389.539
+              }
+            }
+          },
+          "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+          "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区",
+          "stt_runs": 48,
+          "mt_runs": 699,
+          "decode_steps": 21
+        }
+      ]
+    },
+    "piper_ab": [
+      {
+        "id": "x90-piper-0-speak",
+        "label": "Piper INT8 (tuned CPU)",
+        "family": "cpu",
+        "components": [
+          "piper"
+        ],
+        "source": "x90-piper-0.json",
+        "input_seconds": 6.625,
+        "target": "zh",
+        "runs": [
+          {
+            "iteration": 1,
+            "warmup": true,
+            "npu_runs": 0,
+            "profile": {
+              "wall_ms": 1649.371,
+              "cpu_ms": 3157.003,
+              "cpu_pct": 191.40648162238816,
+              "nnrt_sync_ms": 0.0,
+              "nnrt_sync_pct": 0.0,
+              "system_cpu_pct": null,
+              "npu_hw_pct": null,
+              "load_ms": 2962,
+              "stages": {}
+            },
+            "audio_seconds": 5.341,
+            "rtf": 0.3088,
+            "sample_rate": 22050
+          },
+          {
+            "iteration": 2,
+            "warmup": false,
+            "npu_runs": 0,
+            "profile": {
+              "wall_ms": 1660.402,
+              "cpu_ms": 3202.147,
+              "cpu_pct": 192.85371855731324,
+              "nnrt_sync_ms": 0.0,
+              "nnrt_sync_pct": 0.0,
+              "system_cpu_pct": null,
+              "npu_hw_pct": null,
+              "load_ms": 0,
+              "stages": {}
+            },
+            "audio_seconds": 5.387,
+            "rtf": 0.3082,
+            "sample_rate": 22050
+          },
+          {
+            "iteration": 3,
+            "warmup": false,
+            "npu_runs": 0,
+            "profile": {
+              "wall_ms": 1654.354,
+              "cpu_ms": 3153.661,
+              "cpu_pct": 190.62794299164506,
+              "nnrt_sync_ms": 0.0,
+              "nnrt_sync_pct": 0.0,
+              "system_cpu_pct": null,
+              "npu_hw_pct": null,
+              "load_ms": 0,
+              "stages": {}
+            },
+            "audio_seconds": 5.41,
+            "rtf": 0.3058,
+            "sample_rate": 22050
+          },
+          {
+            "iteration": 4,
+            "warmup": false,
+            "npu_runs": 0,
+            "profile": {
+              "wall_ms": 1645.101,
+              "cpu_ms": 3113.043,
+              "cpu_pct": 189.23111711682137,
+              "nnrt_sync_ms": 0.0,
+              "nnrt_sync_pct": 0.0,
+              "system_cpu_pct": null,
+              "npu_hw_pct": null,
+              "load_ms": 0,
+              "stages": {}
+            },
+            "audio_seconds": 5.254,
+            "rtf": 0.3131,
+            "sample_rate": 22050
+          }
+        ],
+        "weights": "18 MiB / voice",
+        "execution": "CPU"
+      },
+      {
+        "id": "x90-piper-1-speak",
+        "label": "Piper INT8 (NPU vocoder)",
+        "family": "hybrid",
+        "components": [
+          "piper"
+        ],
+        "source": "x90-piper-1.json",
+        "input_seconds": 6.625,
+        "target": "zh",
+        "runs": [
+          {
+            "iteration": 1,
+            "warmup": true,
+            "npu_runs": 154,
+            "profile": {
+              "wall_ms": 438.192,
+              "cpu_ms": 1022.418,
+              "cpu_pct": 233.32648701938876,
+              "nnrt_sync_ms": 167.771,
+              "nnrt_sync_pct": 38.28709789316098,
+              "system_cpu_pct": null,
+              "npu_hw_pct": null,
+              "load_ms": 2671,
+              "stages": {}
+            },
+            "audio_seconds": 5.207,
+            "rtf": 0.0841,
+            "sample_rate": 22050
+          },
+          {
+            "iteration": 2,
+            "warmup": false,
+            "npu_runs": 156,
+            "profile": {
+              "wall_ms": 541.87,
+              "cpu_ms": 1082.623,
+              "cpu_pct": 199.79386199641982,
+              "nnrt_sync_ms": 191.905,
+              "nnrt_sync_pct": 35.41532101795634,
+              "system_cpu_pct": null,
+              "npu_hw_pct": null,
+              "load_ms": 0,
+              "stages": {}
+            },
+            "audio_seconds": 5.284,
+            "rtf": 0.1025,
+            "sample_rate": 22050
+          },
+          {
+            "iteration": 3,
+            "warmup": false,
+            "npu_runs": 157,
+            "profile": {
+              "wall_ms": 539.935,
+              "cpu_ms": 1096.433,
+              "cpu_pct": 203.06759146934357,
+              "nnrt_sync_ms": 191.853,
+              "nnrt_sync_pct": 35.53261040680823,
+              "system_cpu_pct": null,
+              "npu_hw_pct": null,
+              "load_ms": 0,
+              "stages": {}
+            },
+            "audio_seconds": 5.492,
+            "rtf": 0.0983,
+            "sample_rate": 22050
+          },
+          {
+            "iteration": 4,
+            "warmup": false,
+            "npu_runs": 155,
+            "profile": {
+              "wall_ms": 536.342,
+              "cpu_ms": 1162.328,
+              "cpu_pct": 216.71396235983758,
+              "nnrt_sync_ms": 192.392,
+              "nnrt_sync_pct": 35.87114192064019,
+              "system_cpu_pct": null,
+              "npu_hw_pct": null,
+              "load_ms": 0,
+              "stages": {}
+            },
+            "audio_seconds": 5.399,
+            "rtf": 0.0993,
+            "sample_rate": 22050
+          }
+        ],
+        "weights": "Split ONNX + vocoder weights",
+        "execution": "CPU + NPU"
+      }
+    ],
+    "piper_pipeline": [
+      [
+        {
+          "stt_runs": 48,
+          "mt_runs": 699,
+          "decode_steps": 21,
+          "target": "zh",
+          "rtf": 0.3088,
+          "seconds": 5.341,
+          "warmup": true,
+          "load_ms": 3715,
+          "piper_load_ms": 2962,
+          "piper_execution": "cpu",
+          "piper_runs": 0,
+          "clip": "0",
+          "ms": {
+            "stt": 752.843,
+            "mt": 411.727,
+            "prefill": 26.393,
+            "decode": 385.316,
+            "translation": 1166.776,
+            "client": 9544.09,
+            "cpu": 2297.625,
+            "sync": 380.321,
+            "piper": 1649.371,
+            "piper_cpu": 3157.003,
+            "piper_sync": 0.0
+          },
+          "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+          "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+        },
+        {
+          "stt_runs": 48,
+          "mt_runs": 699,
+          "decode_steps": 21,
+          "target": "zh",
+          "rtf": 0.3082,
+          "seconds": 5.387,
+          "warmup": false,
+          "load_ms": 0,
+          "piper_load_ms": 0,
+          "piper_execution": "cpu",
+          "piper_runs": 0,
+          "clip": "0",
+          "ms": {
+            "stt": 791.632,
+            "mt": 418.226,
+            "prefill": 23.035,
+            "decode": 395.172,
+            "translation": 1211.974,
+            "client": 2924.83,
+            "cpu": 2397.349,
+            "sync": 377.484,
+            "piper": 1660.402,
+            "piper_cpu": 3202.147,
+            "piper_sync": 0.0
+          },
+          "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+          "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+        },
+        {
+          "stt_runs": 48,
+          "mt_runs": 699,
+          "decode_steps": 21,
+          "target": "zh",
+          "rtf": 0.3058,
+          "seconds": 5.41,
+          "warmup": false,
+          "load_ms": 0,
+          "piper_load_ms": 0,
+          "piper_execution": "cpu",
+          "piper_runs": 0,
+          "clip": "0",
+          "ms": {
+            "stt": 790.627,
+            "mt": 413.88,
+            "prefill": 22.973,
+            "decode": 390.887,
+            "translation": 1206.832,
+            "client": 2907.96,
+            "cpu": 2383.546,
+            "sync": 374.006,
+            "piper": 1654.354,
+            "piper_cpu": 3153.661,
+            "piper_sync": 0.0
+          },
+          "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+          "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+        },
+        {
+          "stt_runs": 48,
+          "mt_runs": 699,
+          "decode_steps": 21,
+          "target": "zh",
+          "rtf": 0.3131,
+          "seconds": 5.254,
+          "warmup": false,
+          "load_ms": 0,
+          "piper_load_ms": 0,
+          "piper_execution": "cpu",
+          "piper_runs": 0,
+          "clip": "0",
+          "ms": {
+            "stt": 779.567,
+            "mt": 383.142,
+            "prefill": 20.169,
+            "decode": 362.954,
+            "translation": 1165.004,
+            "client": 2855.57,
+            "cpu": 2324.731,
+            "sync": 353.174,
+            "piper": 1645.101,
+            "piper_cpu": 3113.043,
+            "piper_sync": 0.0
+          },
+          "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+          "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+        }
+      ],
+      [
+        {
+          "stt_runs": 48,
+          "mt_runs": 699,
+          "decode_steps": 21,
+          "target": "zh",
+          "rtf": 0.0841,
+          "seconds": 5.207,
+          "warmup": true,
+          "load_ms": 3750,
+          "piper_load_ms": 2671,
+          "piper_execution": "hybrid",
+          "piper_runs": 154,
+          "clip": "0",
+          "ms": {
+            "stt": 731.003,
+            "mt": 418.547,
+            "prefill": 34.537,
+            "decode": 383.993,
+            "translation": 1151.357,
+            "client": 8043.12,
+            "cpu": 2221.939,
+            "sync": 388.012,
+            "piper": 438.192,
+            "piper_cpu": 1022.418,
+            "piper_sync": 167.771
+          },
+          "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+          "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+        },
+        {
+          "stt_runs": 48,
+          "mt_runs": 699,
+          "decode_steps": 21,
+          "target": "zh",
+          "rtf": 0.1025,
+          "seconds": 5.284,
+          "warmup": false,
+          "load_ms": 0,
+          "piper_load_ms": 0,
+          "piper_execution": "hybrid",
+          "piper_runs": 156,
+          "clip": "0",
+          "ms": {
+            "stt": 652.767,
+            "mt": 357.65,
+            "prefill": 20.874,
+            "decode": 336.761,
+            "translation": 1011.982,
+            "client": 1584.27,
+            "cpu": 1909.015,
+            "sync": 341.095,
+            "piper": 541.87,
+            "piper_cpu": 1082.623,
+            "piper_sync": 191.905
+          },
+          "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+          "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+        },
+        {
+          "stt_runs": 48,
+          "mt_runs": 699,
+          "decode_steps": 21,
+          "target": "zh",
+          "rtf": 0.0983,
+          "seconds": 5.492,
+          "warmup": false,
+          "load_ms": 0,
+          "piper_load_ms": 0,
+          "piper_execution": "hybrid",
+          "piper_runs": 157,
+          "clip": "0",
+          "ms": {
+            "stt": 771.808,
+            "mt": 332.57,
+            "prefill": 19.93,
+            "decode": 312.628,
+            "translation": 1105.651,
+            "client": 1679.01,
+            "cpu": 1964.755,
+            "sync": 320.099,
+            "piper": 539.935,
+            "piper_cpu": 1096.433,
+            "piper_sync": 191.853
+          },
+          "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+          "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+        },
+        {
+          "stt_runs": 48,
+          "mt_runs": 699,
+          "decode_steps": 21,
+          "target": "zh",
+          "rtf": 0.0993,
+          "seconds": 5.399,
+          "warmup": false,
+          "load_ms": 0,
+          "piper_load_ms": 0,
+          "piper_execution": "hybrid",
+          "piper_runs": 155,
+          "clip": "0",
+          "ms": {
+            "stt": 748.797,
+            "mt": 370.632,
+            "prefill": 23.437,
+            "decode": 347.18,
+            "translation": 1120.797,
+            "client": 1687.55,
+            "cpu": 2003.508,
+            "sync": 346.727,
+            "piper": 536.342,
+            "piper_cpu": 1162.328,
+            "piper_sync": 192.392
+          },
+          "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+          "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+        }
+      ]
+    ],
+    "corpus_after": [
+      {
+        "stt_runs": 48,
+        "mt_runs": 699,
+        "decode_steps": 21,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "0",
+        "ms": {
+          "stt": 768.125,
+          "mt": 422.535,
+          "prefill": 21.753,
+          "decode": 400.765,
+          "translation": 1192.912,
+          "client": 1206.04,
+          "cpu": 2338.959,
+          "sync": 380.93
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 637,
+        "decode_steps": 19,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1272_0",
+        "ms": {
+          "stt": 723.34,
+          "mt": 381.285,
+          "prefill": 22.365,
+          "decode": 358.903,
+          "translation": 1106.909,
+          "client": 1123.29,
+          "cpu": 2155.22,
+          "sync": 348.219
+        },
+        "source_text": "Mr. Quilter is the apostle of the middle classes, and we are glad to welcome his gospel.",
+        "text": "Quilter先生是中产阶级的使者,我们高兴地欢迎他的福音。"
+      },
+      {
+        "stt_runs": 96,
+        "mt_runs": 544,
+        "decode_steps": 16,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1272_1",
+        "ms": {
+          "stt": 1645.605,
+          "mt": 315.724,
+          "prefill": 20.509,
+          "decode": 295.197,
+          "translation": 1963.383,
+          "client": 1977.05,
+          "cpu": 4484.591,
+          "sync": 357.838
+        },
+        "source_text": "Nor is Mr. Quilter's manner less interesting than his matter.",
+        "text": "Quilter先生的举止也不像他的事那么有趣。"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 606,
+        "decode_steps": 18,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1462_0",
+        "ms": {
+          "stt": 615.029,
+          "mt": 353.345,
+          "prefill": 19.746,
+          "decode": 333.582,
+          "translation": 970.257,
+          "client": 985.28,
+          "cpu": 1833.109,
+          "sync": 327.092
+        },
+        "source_text": "I happened to have McConnell's box for tonight or there'd be no chance of our getting places.",
+        "text": "今晚我碰巧有麦康纳的盒子 不然我们就没机会找到地方了"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 885,
+        "decode_steps": 27,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1462_1",
+        "ms": {
+          "stt": 1022.502,
+          "mt": 526.822,
+          "prefill": 24.558,
+          "decode": 502.247,
+          "translation": 1551.816,
+          "client": 1572.69,
+          "cpu": 3074.69,
+          "sync": 450.957
+        },
+        "source_text": "When they entered the stage box on the left, the first act was well underway, the scene being the interior of a cabin in the south of Ireland.",
+        "text": "当他们进入左侧的舞台盒子时,第一次行动进展顺利,现场是爱尔兰南部一个小屋的内侧。"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 761,
+        "decode_steps": 23,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1673_0",
+        "ms": {
+          "stt": 822.878,
+          "mt": 451.014,
+          "prefill": 25.74,
+          "decode": 425.255,
+          "translation": 1276.22,
+          "client": 1293.36,
+          "cpu": 2529.604,
+          "sync": 401.679
+        },
+        "source_text": "Yet the most charitable criticism must refuse these sectaries any knowledge of the pure and proper divinity of Christ.",
+        "text": "然而,最慈善的批评必须拒绝这些教派 任何关于基督纯洁和正当的神的知识。"
+      },
+      {
+        "stt_runs": 72,
+        "mt_runs": 1188,
+        "decode_steps": 36,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1673_1",
+        "ms": {
+          "stt": 1360.167,
+          "mt": 723.285,
+          "prefill": 33.868,
+          "decode": 689.399,
+          "translation": 2086.424,
+          "client": 2113.44,
+          "cpu": 4181.856,
+          "sync": 616.77
+        },
+        "source_text": "His progress from infancy to youth and manhood was marked by a regular increase in stature and wisdom, and after a painful agony of mind and body, he expired on the cross.",
+        "text": "他从婴儿到年轻人和男子气概的进步,其特点是地位和智慧不断提高,经过痛苦的心灵和身体痛苦之后,他在十字架上去世。"
+      },
+      {
+        "stt_runs": 24,
+        "mt_runs": 427,
+        "decode_steps": 13,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_174_0",
+        "ms": {
+          "stt": 477.168,
+          "mt": 241.834,
+          "prefill": 12.448,
+          "decode": 229.368,
+          "translation": 721.72,
+          "client": 735.15,
+          "cpu": 1414.879,
+          "sync": 220.563
+        },
+        "source_text": "He had never been father, lover, husband, friend.",
+        "text": "他从来就不是父亲 情人 丈夫 朋友"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 396,
+        "decode_steps": 12,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_174_1",
+        "ms": {
+          "stt": 548.501,
+          "mt": 220.411,
+          "prefill": 10.018,
+          "decode": 210.376,
+          "translation": 770.817,
+          "client": 785.32,
+          "cpu": 1532.762,
+          "sync": 228.258
+        },
+        "source_text": "The heart of that X convict was full of virginity.",
+        "text": "那个X罪犯的心脏充满了贞操"
+      },
+      {
+        "stt_runs": 72,
+        "mt_runs": 1033,
+        "decode_steps": 31,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1919_0",
+        "ms": {
+          "stt": 1365.548,
+          "mt": 645.64,
+          "prefill": 38.836,
+          "decode": 606.783,
+          "translation": 2014.249,
+          "client": 2037.25,
+          "cpu": 4092.168,
+          "sync": 558.63
+        },
+        "source_text": "Long pepper. This is the produce of a different plant from that which produces the black. It consisting of the half ripe flower heads of what naturalists call Piper Longum and Chaba.",
+        "text": "长胡椒 长胡椒 这是一种与生产黑植物不同的植物的产物 由半成熟的花头组成"
+      },
+      {
+        "stt_runs": 72,
+        "mt_runs": 909,
+        "decode_steps": 27,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1919_1",
+        "ms": {
+          "stt": 1224.844,
+          "mt": 559.958,
+          "prefill": 38.105,
+          "decode": 521.833,
+          "translation": 1787.703,
+          "client": 1810.5,
+          "cpu": 3666.72,
+          "sync": 500.255
+        },
+        "source_text": "Originally, the most valuable of these were found in the Spice Islands or Malukas of the Indian Ocean and were highly prized by the nations of antiquity.",
+        "text": "其中最有价值的最初是在印度洋的斯皮斯群岛或马卢卡群岛发现的,并受到古代国家的高度珍视。"
+      },
+      {
+        "stt_runs": 24,
+        "mt_runs": 210,
+        "decode_steps": 6,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "telephone sample",
+        "ms": {
+          "stt": 360.174,
+          "mt": 112.081,
+          "prefill": 9.147,
+          "decode": 102.919,
+          "translation": 473.853,
+          "client": 486.51,
+          "cpu": 1036.336,
+          "sync": 120.066
+        }
+      }
+    ],
+    "corpus_qkv": [
+      {
+        "stt_runs": 72,
+        "mt_runs": 699,
+        "decode_steps": 21,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "0",
+        "ms": {
+          "stt": 773.805,
+          "mt": 412.088,
+          "prefill": 21.427,
+          "decode": 390.643,
+          "translation": 1188.388,
+          "client": 1208.47,
+          "cpu": 2235.328,
+          "sync": 390.765
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      },
+      {
+        "stt_runs": 72,
+        "mt_runs": 637,
+        "decode_steps": 19,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1272_0",
+        "ms": {
+          "stt": 755.844,
+          "mt": 368.309,
+          "prefill": 20.965,
+          "decode": 347.324,
+          "translation": 1126.545,
+          "client": 1153.92,
+          "cpu": 2110.994,
+          "sync": 359.584
+        },
+        "source_text": "Mr. Quilter is the apostle of the middle classes, and we are glad to welcome his gospel.",
+        "text": "Quilter先生是中产阶级的使者,我们高兴地欢迎他的福音。"
+      },
+      {
+        "stt_runs": 144,
+        "mt_runs": 544,
+        "decode_steps": 16,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1272_1",
+        "ms": {
+          "stt": 1661.621,
+          "mt": 312.863,
+          "prefill": 18.993,
+          "decode": 293.851,
+          "translation": 1976.557,
+          "client": 1989.56,
+          "cpu": 4275.031,
+          "sync": 396.55
+        },
+        "source_text": "Nor is Mr. Quilter's manner less interesting than his matter.",
+        "text": "Quilter先生的举止也不像他的事那么有趣。"
+      },
+      {
+        "stt_runs": 72,
+        "mt_runs": 606,
+        "decode_steps": 18,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1462_0",
+        "ms": {
+          "stt": 649.188,
+          "mt": 352.928,
+          "prefill": 20.067,
+          "decode": 332.842,
+          "translation": 1004.273,
+          "client": 1024.46,
+          "cpu": 1825.509,
+          "sync": 350.455
+        },
+        "source_text": "I happen to have McConnell's box for tonight or there'd be no chance of our getting places.",
+        "text": "今晚我碰巧有麦康纳的盒子 不然我们就没机会找到地方了"
+      },
+      {
+        "stt_runs": 72,
+        "mt_runs": 885,
+        "decode_steps": 27,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1462_1",
+        "ms": {
+          "stt": 1045.246,
+          "mt": 523.367,
+          "prefill": 23.798,
+          "decode": 499.55,
+          "translation": 1571.152,
+          "client": 1593.52,
+          "cpu": 3033.5,
+          "sync": 468.18
+        },
+        "source_text": "When they entered the stage box on the left, the first act was well underway, the scene being the interior of a cabin in the south of Ireland.",
+        "text": "当他们进入左侧的舞台盒子时,第一次行动进展顺利,现场是爱尔兰南部一个小屋的内侧。"
+      },
+      {
+        "stt_runs": 72,
+        "mt_runs": 761,
+        "decode_steps": 23,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1673_0",
+        "ms": {
+          "stt": 814.18,
+          "mt": 444.883,
+          "prefill": 21.828,
+          "decode": 423.039,
+          "translation": 1261.709,
+          "client": 1276.6,
+          "cpu": 2378.718,
+          "sync": 413.734
+        },
+        "source_text": "Yet the most charitable criticism must refuse these sectaries any knowledge of the pure and proper divinity of Christ.",
+        "text": "然而,最慈善的批评必须拒绝这些教派 任何关于基督纯洁和正当的神的知识。"
+      },
+      {
+        "stt_runs": 108,
+        "mt_runs": 1188,
+        "decode_steps": 36,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1673_1",
+        "ms": {
+          "stt": 1355.19,
+          "mt": 715.648,
+          "prefill": 33.806,
+          "decode": 681.824,
+          "translation": 2073.874,
+          "client": 2094.59,
+          "cpu": 3994.95,
+          "sync": 636.382
+        },
+        "source_text": "His progress from infancy to youth and manhood was marked by a regular increase in stature and wisdom, and after a painful agony of mind and body, he expired on the cross.",
+        "text": "他从婴儿到年轻人和男子气概的进步,其特点是地位和智慧不断提高,经过痛苦的心灵和身体痛苦之后,他在十字架上去世。"
+      },
+      {
+        "stt_runs": 36,
+        "mt_runs": 427,
+        "decode_steps": 13,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_174_0",
+        "ms": {
+          "stt": 472.644,
+          "mt": 247.49,
+          "prefill": 10.993,
+          "decode": 236.454,
+          "translation": 722.101,
+          "client": 732.62,
+          "cpu": 1360.851,
+          "sync": 235.561
+        },
+        "source_text": "He had never been father, lover, husband, friend.",
+        "text": "他从来就不是父亲 情人 丈夫 朋友"
+      },
+      {
+        "stt_runs": 72,
+        "mt_runs": 396,
+        "decode_steps": 12,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_174_1",
+        "ms": {
+          "stt": 567.135,
+          "mt": 232.757,
+          "prefill": 10.42,
+          "decode": 222.323,
+          "translation": 801.781,
+          "client": 815.74,
+          "cpu": 1520.533,
+          "sync": 260.699
+        },
+        "source_text": "The heart of that X convict was full of virginity.",
+        "text": "那个X罪犯的心脏充满了贞操"
+      },
+      {
+        "stt_runs": 108,
+        "mt_runs": 1033,
+        "decode_steps": 31,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1919_0",
+        "ms": {
+          "stt": 1407.218,
+          "mt": 635.873,
+          "prefill": 38.195,
+          "decode": 597.66,
+          "translation": 2045.95,
+          "client": 2063.78,
+          "cpu": 4053.984,
+          "sync": 582.083
+        },
+        "source_text": "Long pepper. This is the produce of a different plant from that which produces the black. It consisting of the half ripe flower heads of what naturalists call Piper Longum and Chaba.",
+        "text": "长胡椒 长胡椒 这是一种与生产黑植物不同的植物的产物 由半成熟的花头组成"
+      },
+      {
+        "stt_runs": 108,
+        "mt_runs": 909,
+        "decode_steps": 27,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "libri_1919_1",
+        "ms": {
+          "stt": 1300.015,
+          "mt": 549.964,
+          "prefill": 32.242,
+          "decode": 517.704,
+          "translation": 1853.161,
+          "client": 1878.54,
+          "cpu": 3697.622,
+          "sync": 524.298
+        },
+        "source_text": "Originally, the most valuable of these were found in the Spice Islands or Malukas of the Indian Ocean and were highly prized by the nations of antiquity.",
+        "text": "其中最有价值的最初是在印度洋的斯皮斯群岛或马卢卡群岛发现的,并受到古代国家的高度珍视。"
+      },
+      {
+        "stt_runs": 36,
+        "mt_runs": 210,
+        "decode_steps": 6,
+        "target": "zh",
+        "warmup": false,
+        "load_ms": 0,
+        "clip": "telephone sample",
+        "ms": {
+          "stt": 336.05,
+          "mt": 111.68,
+          "prefill": 9.506,
+          "decode": 102.158,
+          "translation": 449.533,
+          "client": 464.44,
+          "cpu": 893.664,
+          "sync": 129.76
+        }
+      }
+    ],
+    "reverse": [
+      {
+        "stt_runs": 48,
+        "mt_runs": 520,
+        "decode_steps": 16,
+        "target": "en",
+        "rtf": 0.3208,
+        "seconds": 2.09,
+        "warmup": true,
+        "load_ms": 2333,
+        "piper_load_ms": 2484,
+        "clip": "Chinese test clip",
+        "ms": {
+          "stt": 589.279,
+          "mt": 344.606,
+          "prefill": 16.416,
+          "decode": 328.171,
+          "translation": 936.615,
+          "client": 6976.57,
+          "cpu": 1792.747,
+          "sync": 313.295,
+          "piper": 670.443,
+          "piper_cpu": 1628.771
+        },
+        "source_text": "开放时间早上9点至下午5点",
+        "text": "Open from 9 a.m. to 5 p.m."
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 520,
+        "decode_steps": 16,
+        "target": "en",
+        "rtf": 0.3121,
+        "seconds": 2.125,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "Chinese test clip",
+        "ms": {
+          "stt": 582.039,
+          "mt": 323.689,
+          "prefill": 10.589,
+          "decode": 313.084,
+          "translation": 908.033,
+          "client": 1614.49,
+          "cpu": 1768.959,
+          "sync": 291.723,
+          "piper": 663.095,
+          "piper_cpu": 1588.907
+        },
+        "source_text": "开放时间早上9点至下午5点",
+        "text": "Open from 9 a.m. to 5 p.m."
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 520,
+        "decode_steps": 16,
+        "target": "en",
+        "rtf": 0.3114,
+        "seconds": 2.078,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "Chinese test clip",
+        "ms": {
+          "stt": 582.485,
+          "mt": 321.046,
+          "prefill": 9.737,
+          "decode": 311.294,
+          "translation": 905.999,
+          "client": 1593.72,
+          "cpu": 1770.197,
+          "sync": 288.198,
+          "piper": 647.215,
+          "piper_cpu": 1581.394
+        },
+        "source_text": "开放时间早上9点至下午5点",
+        "text": "Open from 9 a.m. to 5 p.m."
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 520,
+        "decode_steps": 16,
+        "target": "en",
+        "rtf": 0.3366,
+        "seconds": 2.045,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "Chinese test clip",
+        "ms": {
+          "stt": 594.017,
+          "mt": 322.618,
+          "prefill": 9.802,
+          "decode": 312.801,
+          "translation": 919.504,
+          "client": 1642.25,
+          "cpu": 1797.96,
+          "sync": 289.541,
+          "piper": 688.494,
+          "piper_cpu": 1627.749
+        },
+        "source_text": "开放时间早上9点至下午5点",
+        "text": "Open from 9 a.m. to 5 p.m."
+      }
+    ],
+    "repetition": [
+      {
+        "stt_runs": 48,
+        "mt_runs": 699,
+        "decode_steps": 21,
+        "target": "zh",
+        "rtf": 0.3063,
+        "seconds": 5.271,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "0",
+        "ms": {
+          "stt": 777.066,
+          "mt": 417.824,
+          "prefill": 26.205,
+          "decode": 391.599,
+          "translation": 1197.273,
+          "client": 2874.29,
+          "cpu": 2356.787,
+          "sync": 375.631,
+          "piper": 1614.362,
+          "piper_cpu": 3087.114
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      },
+      {
+        "stt_runs": 96,
+        "mt_runs": 544,
+        "decode_steps": 16,
+        "target": "zh",
+        "rtf": 0.3082,
+        "seconds": 3.228,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "libri_1272_1",
+        "ms": {
+          "stt": 1654.968,
+          "mt": 310.332,
+          "prefill": 19.429,
+          "decode": 290.885,
+          "translation": 1967.759,
+          "client": 3000.94,
+          "cpu": 4499.594,
+          "sync": 354.052,
+          "piper": 994.694,
+          "piper_cpu": 2166.691
+        },
+        "source_text": "Nor is Mr. Quilter's manner less interesting than his matter.",
+        "text": "Quilter先生的举止也不像他的事那么有趣。"
+      },
+      {
+        "stt_runs": 48,
+        "mt_runs": 699,
+        "decode_steps": 21,
+        "target": "zh",
+        "rtf": 0.3035,
+        "seconds": 5.492,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "0",
+        "ms": {
+          "stt": 763.803,
+          "mt": 413.414,
+          "prefill": 23.245,
+          "decode": 390.15,
+          "translation": 1179.453,
+          "client": 2901.25,
+          "cpu": 2311.505,
+          "sync": 371.906,
+          "piper": 1666.587,
+          "piper_cpu": 3151.787
+        },
+        "source_text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+        "text": "黄灯在夜幕降临后 将点亮这里和那里 妓院的肮脏街区"
+      },
+      {
+        "stt_runs": 96,
+        "mt_runs": 544,
+        "decode_steps": 16,
+        "target": "zh",
+        "rtf": 0.3071,
+        "seconds": 3.216,
+        "warmup": false,
+        "load_ms": 0,
+        "piper_load_ms": 0,
+        "clip": "libri_1272_1",
+        "ms": {
+          "stt": 1624.458,
+          "mt": 313.5,
+          "prefill": 19.839,
+          "decode": 293.643,
+          "translation": 1939.908,
+          "client": 2966.79,
+          "cpu": 4403.283,
+          "sync": 356.524,
+          "piper": 987.636,
+          "piper_cpu": 2131.16
+        },
+        "source_text": "Nor is Mr. Quilter's manner less interesting than his matter.",
+        "text": "Quilter先生的举止也不像他的事那么有趣。"
+      }
+    ],
+    "ffn": {
+      "source": "Demo README, 200 alternating measurements per group",
+      "relative_l2_pct": 0.21,
+      "rows": [
+        {
+          "active_rows": 1,
+          "split_us": 712,
+          "fused_us": 405,
+          "split_cpu_us": 704,
+          "fused_cpu_us": 342
+        },
+        {
+          "active_rows": 16,
+          "split_us": 1080,
+          "fused_us": 398,
+          "split_cpu_us": 1063,
+          "fused_cpu_us": 312
+        }
+      ]
+    },
+    "piper_l2_pct": {
+      "zh": 1.981,
+      "en": 1.878
+    },
+    "schedule": {
+      "source": "x90-schedule.json",
+      "preload_ms": 3461,
+      "loads": [
+        {
+          "load_ms": 3431
+        },
+        {
+          "load_ms": 2629
+        }
+      ],
+      "pairs": [
+        {
+          "overlap": false,
+          "client_ms": 1722,
+          "tts_ms": 506.275,
+          "translate_ms": 1184.701,
+          "npu_runs": 157,
+          "seconds": 5.294
+        },
+        {
+          "overlap": true,
+          "client_ms": 1398,
+          "tts_ms": 679.093,
+          "translate_ms": 1374,
+          "npu_runs": 156,
+          "seconds": 5.422
+        },
+        {
+          "overlap": true,
+          "client_ms": 1417,
+          "tts_ms": 677.792,
+          "translate_ms": 1400.132,
+          "npu_runs": 155,
+          "seconds": 5.233
+        },
+        {
+          "overlap": false,
+          "client_ms": 1747,
+          "tts_ms": 522.553,
+          "translate_ms": 1185.146,
+          "npu_runs": 156,
+          "seconds": 5.298
+        },
+        {
+          "overlap": false,
+          "client_ms": 1767,
+          "tts_ms": 519.781,
+          "translate_ms": 1198.655,
+          "npu_runs": 157,
+          "seconds": 5.341
+        },
+        {
+          "overlap": true,
+          "client_ms": 1409,
+          "tts_ms": 642.496,
+          "translate_ms": 1390.024,
+          "npu_runs": 151,
+          "seconds": 5.259
+        }
+      ],
+      "chunks": [
+        {
+          "first_ms": 235,
+          "total_ms": 602,
+          "first_s": 1.927,
+          "second_s": 3.448
+        },
+        {
+          "first_ms": 232,
+          "total_ms": 589,
+          "first_s": 1.904,
+          "second_s": 3.122
+        },
+        {
+          "first_ms": 225,
+          "total_ms": 583,
+          "first_s": 1.997,
+          "second_s": 3.205
+        }
+      ]
+    }
+  }
 };

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="On-device speech translation benchmarks on HarmonyOS PC: latency, throughput, CPU/NPU execution, speech synthesis and observed translation failures.">
   <title>HarmonyOS PC | Speech Translation Benchmarks</title>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script defer src="data.js?v=2"></script>
-  <script defer src="app.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script defer src="data.js?v=3"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
   <header class="topbar">
@@ -16,7 +16,7 @@
   </header>
   <div class="shell">
     <aside class="sidebar"><nav aria-label="Report sections">
-      <a href="#overview" class="active">Overview</a><a href="#translation">Translation latency</a><a href="#throughput">Token throughput</a><a href="#resources">CPU &amp; NPU</a><a href="#tts">Speech synthesis</a><a href="#quality">Translation quality</a><a href="#corpus">Corpus &amp; tail latency</a><a href="#architecture">Architecture</a><a href="#models">Model specifications</a><a href="#method">Methodology</a>
+      <a href="#overview" class="active">Overview</a><a href="#optimizations">Latest optimizations</a><a href="#translation">Translation latency</a><a href="#throughput">Token throughput</a><a href="#resources">CPU &amp; NPU</a><a href="#tts">Speech synthesis</a><a href="#scheduling">Scheduling &amp; first audio</a><a href="#quality">Translation quality</a><a href="#corpus">Corpus &amp; tail latency</a><a href="#architecture">Architecture</a><a href="#models">Model specifications</a><a href="#method">Methodology</a>
     </nav><div class="side-note"><strong>Hardware</strong><br>HarmonyOS PC<br>Kirin X90 · NNRt<br><br><span id="snapshot">2026-12-22</span><br>Experimental results</div></aside>
     <main>
       <section id="overview" class="intro">
@@ -25,8 +25,19 @@
         <p class="lead">End-to-end Omni versus lightweight STT + MT pipelines, with optional text-to-speech. All inference runs on the target device.</p>
         <div class="summary" id="summary"></div>
       </section>
+      <section id="optimizations">
+        <div class="section-heading"><div><div class="eyebrow">LATEST UPDATE / 22 DEC 2026</div><h2>X90 optimization results</h2><p>Whisper Small + MarianMT + Piper INT8 · same 6.625 s input, matched before/after experiments</p></div></div>
+        <div id="optimization-summary" class="summary"></div>
+        <h3>Operator fusion &amp; CPU scheduling</h3>
+        <p>Five measured runs per build after warmup. Fused FP16 Marian FFN, reusable decoder/KV buffers and revised CPU placement; Piper still runs on CPU in this experiment.</p>
+        <div id="optimization-table"></div>
+        <h3>Piper vocoder offload</h3><p>Separate A/B on the optimized build, three measured runs per configuration. Piper synthesis is offloaded in hybrid mode; STT and MT timings can also vary between runs.</p>
+        <div id="piper-ab-table"></div>
+        <details><summary>Marian FFN microbenchmark and numerical checks</summary><div id="ffn-table"></div><p class="note">Fixed 16-row graphs; 200 alternating measurements per group. Fused FFN relative L2 error ≈ 0.21%. Piper hybrid vocoder L2 error: 1.981% Chinese, 1.878% English (fixed intermediate inputs). Numerical checks are not a listening evaluation.</p></details>
+        <p class="note">Latency reductions compare matched cohorts; fusion reduces the number of runtime dispatches, not necessarily NPU work. QKV expansion remains experimental and is off by default. Piper hybrid requires PIPER_NPU=1.</p>
+      </section>
       <section id="translation">
-        <div class="section-heading"><div><div class="eyebrow">01 / TRANSLATION</div><h2>Latency comparison</h2><p>English → Chinese · 6.62 s input · TTS disabled · 3 measured runs after warmup</p></div><div class="segmented" aria-label="Latency chart metric"><button data-latency="seconds" aria-pressed="true">Seconds</button><button data-latency="rtf" aria-pressed="false">RTF</button></div></div>
+        <div class="section-heading"><div><div class="eyebrow">01 / TRANSLATION</div><h2>Latency comparison</h2><p>English → Chinese · 6.62 s input · translation wall time only. Earlier 3-run baselines plus optimized 5-run retest.</p></div><div class="segmented" aria-label="Latency chart metric"><button data-latency="seconds" aria-pressed="true">Seconds</button><button data-latency="rtf" aria-pressed="false">RTF</button></div></div>
         <div id="latency-chart" class="chart" aria-label="Translation latency chart"></div>
         <div id="translation-table"></div>
         <details><summary>Additional single-run model combinations and historical observations</summary><div id="smoke-table"></div></details>
@@ -35,7 +46,8 @@
       <section id="throughput">
         <div class="section-heading"><div><div class="eyebrow">02 / THROUGHPUT</div><h2>Prefill &amp; decode</h2><p>Tokens per second, measured on the complete CPU/NPU inference path.</p></div><div class="segmented" aria-label="Throughput chart metric"><button data-tps="output_tps" aria-pressed="true">Output</button><button data-tps="prefill_tps" aria-pressed="false">Prefill</button><button data-tps="decode_tps" aria-pressed="false">Decode</button><button data-tps="combined_tps" aria-pressed="false">Combined</button></div></div>
         <div id="tps-chart" class="chart"></div><div id="tps-table"></div>
-        <p class="note">MarianMT decode TPS counts internal beam tokens (4 beams for EN→ZH). Final output TPS is closer to visible subtitle speed. Tokenizers and input positions differ; combined TPS is not an apples-to-apples quality or NPU throughput metric.</p>
+        <p class="note">Token TPS values are from the earlier token-instrumented baseline. The optimization retest recorded decoder steps and timings but not token counts; its measured step throughput is shown separately below. MarianMT decode TPS counts internal beam tokens (4 beams for EN→ZH), whereas final output TPS counts the selected translation tokens, not translation correctness. Different tokenizers and input positions limit cross-model TPS comparisons.</p>
+        <h3>Optimized decode step throughput</h3><div id="step-table"></div>
       </section>
       <section id="resources">
         <div class="section-heading"><div><div class="eyebrow">03 / PROFILING</div><h2>CPU &amp; NPU execution</h2><p>Observed process CPU time and successful Neural Network Runtime (NNRt) calls.</p></div></div>
@@ -43,18 +55,24 @@
         <div id="resource-table"></div><h3>Execution coverage</h3>
         <div class="table-scroll"><table><thead><tr><th>Model</th><th>NPU</th><th>CPU</th></tr></thead><tbody>
           <tr><th data-models="omni lfm3">LFM3-Omni / LFM3 MT</th><td>All layer projections, FFN, full and sliding-window attention, LM head</td><td>Audio encoder (Omni), short convolution, normalization, RoPE, activations, sampling</td></tr>
-          <tr><th data-models="whisper-base whisper-small">Whisper Base / Small</th><td>All encoder FFN projections</td><td>Audio frontend, attention, decoder (W8A8)</td></tr>
+          <tr><th data-models="whisper-base whisper-small">Whisper Base / Small</th><td>All encoder FFN projections; Small experimental merged QKV projection (48 → 72 calls on the reference clip)</td><td>Audio frontend, attention, decoder (W8A8); QKV on CPU by default. Additional NPU output projection failed graph construction in the dual-service test.</td></tr>
           <tr><th data-models="sensevoice">SenseVoice Small</th><td>32 of 70 FFN layers</td><td>Remaining FFN, attention, frontend, CTC</td></tr>
-          <tr><th data-models="marian">MarianMT</th><td>All encoder and decoder linear projections, vocabulary output</td><td>Attention products and softmax, normalization, Swish, beam search</td></tr>
-          <tr><th data-models="piper kokoro">Piper / Kokoro</th><td>None</td><td>Entire ONNX synthesis path</td></tr>
+          <tr><th data-models="marian">MarianMT</th><td>All encoder and decoder linear projections, vocabulary output; fused FP16 FFN projections, bias and Swish (default)</td><td>Attention products and softmax, normalization, beam search; split FFN option retains CPU bias and Swish</td></tr>
+          <tr><th data-models="piper">Piper INT8</th><td>Optional hybrid vocoder: 3 transposed convolutions as MatMul, fused residual convolutions</td><td>ONNX frontend and pre-vocoder, overlap-add, final convolution, tanh and scaling; entire synthesis on CPU when offload disabled</td></tr>
+          <tr><th data-models="kokoro">Kokoro</th><td>None</td><td>Entire ONNX synthesis path</td></tr>
           <tr><th data-models="qwen">Qwen3-TTS</th><td>Codec convolutions</td><td>INT8 backbone, code predictor and remaining operations</td></tr>
         </tbody></table></div>
       </section>
       <section id="tts">
-        <div class="section-heading"><div><div class="eyebrow">04 / SPEECH SYNTHESIS</div><h2>TTS model comparison</h2><p>Same Chinese translation text · Independent synthesis requests</p></div></div>
+        <div class="section-heading"><div><div class="eyebrow">04 / SPEECH SYNTHESIS</div><h2>TTS model comparison</h2><p>Same Chinese translation text · baseline and optimized Piper configurations</p></div></div>
         <div id="tts-chart" class="chart"></div><div id="tts-table"></div>
-        <p class="note">RTF = synthesis time / generated audio duration. Below 1.0 is faster than playback. Qwen uses a single smoke observation; Piper and Kokoro use three-run medians. Startup is separate. Voice quality has not been scored.</p>
+        <p class="note">RTF = synthesis time / generated audio duration. Below 1.0 is faster than playback. Qwen uses one smoke observation; each Piper and Kokoro configuration uses three-run medians. Tuned CPU and NPU vocoder are matched A/B tests in a serial pipeline; the older results are independent synthesis requests. Startup is separate. Voice quality has not been scored.</p>
         <h3>Full pipeline timing</h3><div id="pipeline-table"></div>
+      </section>
+      <section id="scheduling">
+        <div class="section-heading"><div><div class="eyebrow">04B / SCHEDULING</div><h2>Overlap &amp; first audio</h2><p>Hybrid Piper with preloaded models; scheduling measurements, not microphone-to-speaker latency.</p></div></div>
+        <div id="schedule-table"></div><div id="schedule-summary" class="summary small-summary"></div>
+        <p class="note">Previous segment TTS and next segment translation can overlap; both individual workers may slow under contention even when the pair finishes earlier. First chunk timing starts from the submitted, already-confirmed text. It excludes speech capture, translation, playback queue and audio device delays.</p>
       </section>
       <section id="quality">
         <div class="section-heading"><div><div class="eyebrow">05 / QUALITY</div><h2>Actual translation outputs</h2><p>Examples rather than an aggregate accuracy evaluation.</p></div><div class="segmented" aria-label="Translation direction"><button data-direction="zh" aria-pressed="true">EN → ZH</button><button data-direction="en" aria-pressed="false">ZH → EN</button></div></div>
@@ -62,13 +80,13 @@
         <p class="note">No comprehensive WER, CER, BLEU or human evaluation is available for these pipelines. Repetition and mistranslation are observable in the test results.</p>
       </section>
       <section id="corpus">
-        <div class="section-heading"><div><div class="eyebrow">06 / FAILURE ANALYSIS</div><h2>Corpus &amp; tail latency</h2><p>Whisper Small + MarianMT, baseline before repetition mitigation. Mixed-duration clips; these results are not directly comparable to the single-clip benchmark.</p></div></div>
-        <div id="corpus-summary" class="summary small-summary"></div><div id="corpus-chart" class="chart"></div><div id="failure"></div><div id="corpus-table"></div>
+        <div class="section-heading"><div><div class="eyebrow">06 / FAILURE ANALYSIS</div><h2>Corpus &amp; tail latency</h2><p>Whisper Small + MarianMT · same 12 mixed-duration clips, one request per clip in each build.</p></div><div class="segmented" aria-label="Corpus configuration"><button data-corpus="after" aria-pressed="true">Optimized</button><button data-corpus="before" aria-pressed="false">Baseline</button><button data-corpus="qkv" aria-pressed="false">QKV experiment</button></div></div>
+        <div id="corpus-comparison"></div><div id="corpus-summary" class="summary small-summary"></div><div id="corpus-chart" class="chart"></div><div id="failure"></div><div id="corpus-table"></div>
       </section>
       <section id="architecture">
         <div class="section-heading"><div><div class="eyebrow">07 / SYSTEM</div><h2>Deployment architecture</h2><p>Native on-device workers. No cloud inference.</p></div></div>
         <div class="flow"><div class="flow-node">Mic / WAV<br><small>16 kHz PCM</small></div><span class="arrow">→</span><div class="flow-node">VAD / segmentation<br><small>2 s preview · 480 ms silence</small></div><span class="arrow">→</span><div class="flow-split"><div class="flow-node hybrid">Omni 2B<br><small>Audio → translated text</small></div><div class="flow-node hybrid">STT + MT<br><small>SenseVoice / Whisper → Marian / LFM3</small></div></div><span class="arrow">→</span><div class="flow-node">Subtitles<br><small>Draft / final</small></div><span class="arrow">→</span><div class="flow-node optional">Optional TTS<br><small>Final text only</small></div></div>
-        <p class="note">The first draft is attempted after about 2 seconds of speech. An idle engine can retranslate each additional 2 seconds; silence, the 8-second segment limit or stop confirms the segment. Omni streams decode tokens, while Marian publishes after beam search. Drafts are revisable; audio encoder and KV state are not reused across previews. Benchmark request latency excludes VAD, queueing and playback.</p>
+        <p class="note">The first draft is attempted after about 2 seconds of speech. An idle engine can retranslate each additional 2 seconds; silence, the 8-second segment limit or stop confirms the segment. Omni streams decode tokens, while Marian publishes after beam search. Drafts are revisable; audio encoder and KV state are not reused across previews. Marian and Piper can preload concurrently; Piper can synthesize the previous segment while the next translates, optionally splitting confirmed text into two natural chunks. Benchmark request latency excludes VAD, queueing and playback.</p>
       </section>
       <section id="models">
         <div class="section-heading"><div><div class="eyebrow">08 / MODELS</div><h2>Model specifications</h2><p>Task, architecture and parameter scale for each deployed model.</p></div></div>
