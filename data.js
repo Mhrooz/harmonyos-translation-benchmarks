@@ -1,10 +1,78 @@
 window.BENCHMARK_DATA = {
   "as_of": "2026-12-22",
+  "models": {
+    "omni": {
+      "name": "LFM3-Omni 2B",
+      "role": "Omni",
+      "size": "2B class",
+      "architecture": "Multimodal autoregressive LM (hybrid attention / short convolution)",
+      "basis": "GGUF: 1.73B text backbone + ~115M audio encoder/projector tensor elements used by the speech-to-text path; unused vision and speech generation weights excluded from the active path."
+    },
+    "lfm3": {
+      "name": "LFM3 text backbone",
+      "role": "MT / LLM",
+      "size": "~1.73B",
+      "architecture": "Autoregressive hybrid attention / short-convolution LM",
+      "basis": "1,728,801,600 stored tensor elements in omni.gguf; same backbone as Omni, no audio encoder used."
+    },
+    "sensevoice": {
+      "name": "SenseVoice Small",
+      "role": "STT",
+      "size": "~234M",
+      "architecture": "Non-autoregressive SANM encoder / CTC (70 layers)",
+      "basis": "Approximate count from 234.0M initializer elements in the deployed quantized ONNX; includes quantization metadata."
+    },
+    "whisper-base": {
+      "name": "Whisper Base",
+      "role": "STT",
+      "size": "74M class",
+      "architecture": "Autoregressive encoder-decoder Transformer (6/6 layers)",
+      "basis": "Nominal Whisper model size; local multilingual safetensors contain 72.6M stored tensor elements."
+    },
+    "whisper-small": {
+      "name": "Whisper Small",
+      "role": "STT",
+      "size": "244M class",
+      "architecture": "Autoregressive encoder-decoder Transformer (12/12 layers)",
+      "basis": "Nominal Whisper model size; local multilingual safetensors contain 241.7M stored tensor elements."
+    },
+    "marian": {
+      "name": "MarianMT / OPUS-MT",
+      "role": "MT",
+      "size": "~77M",
+      "architecture": "Dedicated encoder-decoder Transformer (6/6 layers)",
+      "basis": "Both pinned EN-ZH and ZH-EN safetensors contain 77.48M stored elements including fixed position embeddings and bias; one direction loaded at a time."
+    },
+    "piper": {
+      "name": "Piper INT8",
+      "role": "TTS",
+      "size": "~15.6M",
+      "architecture": "VITS-based neural TTS (medium voice)",
+      "basis": "~15.65M initializer elements per deployed voice ONNX (Chinese Xiao Ya / English Lessac), an estimate for the inference graph, not the training model."
+    },
+    "kokoro": {
+      "name": "Kokoro 82M INT8",
+      "role": "TTS",
+      "size": "82M class",
+      "architecture": "StyleTTS2-based neural TTS",
+      "basis": "Nominal Kokoro 82M model size; exported INT8 ONNX includes additional constants/quantization metadata and the voice pack is separate."
+    },
+    "qwen": {
+      "name": "Qwen3-TTS 0.6B",
+      "role": "TTS",
+      "size": "0.6B class",
+      "architecture": "Autoregressive speech-code LM + neural audio codec",
+      "basis": "602.3M backbone GGUF tensor elements; 306.5M additional exported elements for code predictor and codec/reference encoder (some shared or unused). 0.6B is the backbone/model class, not total deployed weights."
+    }
+  },
   "translation": [
     {
       "id": "omni-direct-translate",
       "label": "LFM3-Omni 2B",
       "family": "omni",
+      "components": [
+        "omni"
+      ],
       "source": "omni-direct.json",
       "input_seconds": 6.625,
       "target": "zh",
@@ -215,6 +283,10 @@ window.BENCHMARK_DATA = {
       "id": "lfm3-cascade-translate",
       "label": "SenseVoice + LFM3",
       "family": "lfm3",
+      "components": [
+        "sensevoice",
+        "lfm3"
+      ],
       "source": "lfm3-cascade.json",
       "input_seconds": 6.625,
       "target": "zh",
@@ -469,6 +541,10 @@ window.BENCHMARK_DATA = {
       "id": "sensevoice-marian-translate",
       "label": "SenseVoice + MarianMT",
       "family": "marian",
+      "components": [
+        "sensevoice",
+        "marian"
+      ],
       "source": "sensevoice-marian.json",
       "input_seconds": 6.625,
       "target": "zh",
@@ -723,6 +799,10 @@ window.BENCHMARK_DATA = {
       "id": "whisper-base-translate",
       "label": "Whisper Base + MarianMT",
       "family": "marian",
+      "components": [
+        "whisper-base",
+        "marian"
+      ],
       "source": "whisper-base.json",
       "input_seconds": 6.625,
       "target": "zh",
@@ -977,6 +1057,10 @@ window.BENCHMARK_DATA = {
       "id": "whisper-small-translate",
       "label": "Whisper Small + MarianMT",
       "family": "marian",
+      "components": [
+        "whisper-small",
+        "marian"
+      ],
       "source": "whisper-small.json",
       "input_seconds": 6.625,
       "target": "zh",
@@ -1233,6 +1317,10 @@ window.BENCHMARK_DATA = {
       "id": "whisper-base-zh-en-translate",
       "label": "Whisper Base + MarianMT",
       "family": "marian",
+      "components": [
+        "whisper-base",
+        "marian"
+      ],
       "source": "whisper-base-zh-en.json",
       "input_seconds": 5.592,
       "target": "en",
@@ -1304,6 +1392,10 @@ window.BENCHMARK_DATA = {
       "id": "whisper-small-zh-en-translate",
       "label": "Whisper Small + MarianMT",
       "family": "marian",
+      "components": [
+        "whisper-small",
+        "marian"
+      ],
       "source": "whisper-small-zh-en.json",
       "input_seconds": 5.592,
       "target": "en",
@@ -1377,6 +1469,9 @@ window.BENCHMARK_DATA = {
       "id": "whisper-small-marian-piper-speak",
       "label": "Piper INT8",
       "family": "cpu",
+      "components": [
+        "piper"
+      ],
       "source": "whisper-small-marian-piper.json",
       "input_seconds": 6.625,
       "target": "zh",
@@ -1469,6 +1564,9 @@ window.BENCHMARK_DATA = {
       "id": "whisper-small-marian-kokoro-speak",
       "label": "Kokoro 82M INT8",
       "family": "cpu",
+      "components": [
+        "kokoro"
+      ],
       "source": "whisper-small-marian-kokoro.json",
       "input_seconds": 6.625,
       "target": "zh",
@@ -1557,6 +1655,9 @@ window.BENCHMARK_DATA = {
       "id": "qwen-smoke",
       "label": "Qwen3-TTS 0.6B",
       "family": "hybrid",
+      "components": [
+        "qwen"
+      ],
       "source": "Dec 22 smoke response (recorded observation)",
       "target": "zh",
       "weights": "3.5 GiB GGUF",
@@ -1590,6 +1691,9 @@ window.BENCHMARK_DATA = {
       "id": "profile_results-translate",
       "label": "Omni direct (Dec 18)",
       "family": "omni",
+      "components": [
+        "omni"
+      ],
       "source": "profile_results.json",
       "input_seconds": 6.625,
       "target": "zh",
@@ -1768,6 +1872,9 @@ window.BENCHMARK_DATA = {
       "id": "profile_results-speak",
       "label": "Qwen TTS (Dec 18)",
       "family": "hybrid",
+      "components": [
+        "qwen"
+      ],
       "source": "profile_results.json",
       "input_seconds": 6.625,
       "target": "zh",
@@ -1846,18 +1953,29 @@ window.BENCHMARK_DATA = {
   "smoke": [
     {
       "label": "Omni bilingual",
+      "components": [
+        "omni"
+      ],
       "ms": 10210,
       "npu_runs": 11752,
       "source": "Demo README, Dec 22"
     },
     {
       "label": "Whisper Base + LFM3",
+      "components": [
+        "whisper-base",
+        "lfm3"
+      ],
       "ms": 5067,
       "npu_runs": 6260,
       "source": "Dec 22 selectable-model smoke test"
     },
     {
       "label": "Whisper Small + LFM3",
+      "components": [
+        "whisper-small",
+        "lfm3"
+      ],
       "ms": 5081,
       "npu_runs": 5768,
       "source": "Dec 22 selectable-model smoke test"

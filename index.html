@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="On-device speech translation benchmarks on HarmonyOS PC: latency, throughput, CPU/NPU execution, speech synthesis and observed translation failures.">
   <title>HarmonyOS PC | Speech Translation Benchmarks</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="data.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script defer src="data.js?v=2"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
   <header class="topbar">
@@ -16,7 +16,7 @@
   </header>
   <div class="shell">
     <aside class="sidebar"><nav aria-label="Report sections">
-      <a href="#overview" class="active">Overview</a><a href="#translation">Translation latency</a><a href="#throughput">Token throughput</a><a href="#resources">CPU &amp; NPU</a><a href="#tts">Speech synthesis</a><a href="#quality">Translation quality</a><a href="#corpus">Corpus &amp; tail latency</a><a href="#architecture">Architecture</a><a href="#method">Methodology</a>
+      <a href="#overview" class="active">Overview</a><a href="#translation">Translation latency</a><a href="#throughput">Token throughput</a><a href="#resources">CPU &amp; NPU</a><a href="#tts">Speech synthesis</a><a href="#quality">Translation quality</a><a href="#corpus">Corpus &amp; tail latency</a><a href="#architecture">Architecture</a><a href="#models">Model specifications</a><a href="#method">Methodology</a>
     </nav><div class="side-note"><strong>Hardware</strong><br>HarmonyOS PC<br>Kirin X90 · NNRt<br><br><span id="snapshot">2026-12-22</span><br>Experimental results</div></aside>
     <main>
       <section id="overview" class="intro">
@@ -42,12 +42,12 @@
         <div class="notice"><strong>NPU hardware utilization: unavailable</strong><span>NNRt synchronization time includes driver and wait time. It is not hardware occupancy and is not additive with CPU usage.</span></div>
         <div id="resource-table"></div><h3>Execution coverage</h3>
         <div class="table-scroll"><table><thead><tr><th>Model</th><th>NPU</th><th>CPU</th></tr></thead><tbody>
-          <tr><th>LFM3-Omni / LFM3 MT</th><td>All layer projections, FFN, full and sliding-window attention, LM head</td><td>Audio encoder (Omni), short convolution, normalization, RoPE, activations, sampling</td></tr>
-          <tr><th>Whisper Base / Small</th><td>All encoder FFN projections</td><td>Audio frontend, attention, decoder (W8A8)</td></tr>
-          <tr><th>SenseVoice Small</th><td>32 of 70 FFN layers</td><td>Remaining FFN, attention, frontend, CTC</td></tr>
-          <tr><th>MarianMT</th><td>All encoder and decoder linear projections, vocabulary output</td><td>Attention products and softmax, normalization, Swish, beam search</td></tr>
-          <tr><th>Piper / Kokoro</th><td>None</td><td>Entire ONNX synthesis path</td></tr>
-          <tr><th>Qwen3-TTS</th><td>Codec convolutions</td><td>INT8 backbone, code predictor and remaining operations</td></tr>
+          <tr><th data-models="omni lfm3">LFM3-Omni / LFM3 MT</th><td>All layer projections, FFN, full and sliding-window attention, LM head</td><td>Audio encoder (Omni), short convolution, normalization, RoPE, activations, sampling</td></tr>
+          <tr><th data-models="whisper-base whisper-small">Whisper Base / Small</th><td>All encoder FFN projections</td><td>Audio frontend, attention, decoder (W8A8)</td></tr>
+          <tr><th data-models="sensevoice">SenseVoice Small</th><td>32 of 70 FFN layers</td><td>Remaining FFN, attention, frontend, CTC</td></tr>
+          <tr><th data-models="marian">MarianMT</th><td>All encoder and decoder linear projections, vocabulary output</td><td>Attention products and softmax, normalization, Swish, beam search</td></tr>
+          <tr><th data-models="piper kokoro">Piper / Kokoro</th><td>None</td><td>Entire ONNX synthesis path</td></tr>
+          <tr><th data-models="qwen">Qwen3-TTS</th><td>Codec convolutions</td><td>INT8 backbone, code predictor and remaining operations</td></tr>
         </tbody></table></div>
       </section>
       <section id="tts">
@@ -70,8 +70,13 @@
         <div class="flow"><div class="flow-node">Mic / WAV<br><small>16 kHz PCM</small></div><span class="arrow">→</span><div class="flow-node">VAD / segmentation<br><small>2 s preview · 480 ms silence</small></div><span class="arrow">→</span><div class="flow-split"><div class="flow-node hybrid">Omni 2B<br><small>Audio → translated text</small></div><div class="flow-node hybrid">STT + MT<br><small>SenseVoice / Whisper → Marian / LFM3</small></div></div><span class="arrow">→</span><div class="flow-node">Subtitles<br><small>Draft / final</small></div><span class="arrow">→</span><div class="flow-node optional">Optional TTS<br><small>Final text only</small></div></div>
         <p class="note">The first draft is attempted after about 2 seconds of speech. An idle engine can retranslate each additional 2 seconds; silence, the 8-second segment limit or stop confirms the segment. Omni streams decode tokens, while Marian publishes after beam search. Drafts are revisable; audio encoder and KV state are not reused across previews. Benchmark request latency excludes VAD, queueing and playback.</p>
       </section>
+      <section id="models">
+        <div class="section-heading"><div><div class="eyebrow">08 / MODELS</div><h2>Model specifications</h2><p>Task, architecture and parameter scale for each deployed model.</p></div></div>
+        <div id="model-table"></div>
+        <p class="note">M = million; B = billion. Parameter scale is distinct from weight file size. Class sizes are nominal; approximate counts are based on exported checkpoint tensor elements, which may include constants, quantization metadata or shared weights. See the count basis for each model.</p>
+      </section>
       <section id="method">
-        <div class="section-heading"><div><div class="eyebrow">08 / METHODS</div><h2>Measurement protocol</h2></div></div>
+        <div class="section-heading"><div><div class="eyebrow">09 / METHODS</div><h2>Measurement protocol</h2></div></div>
         <div class="method-grid"><div><h3>Test conditions</h3><p>HarmonyOS PC, Kirin X90, NNRt, on-device native runtime. Model changes can require graph construction and loading. Steady-state timings exclude separately recorded load time. Input: LibriSpeech read speech (6.625 s); reverse direction: one 5.592 s Chinese test utterance.</p></div><div><h3>Metrics</h3><p>Median of non-warmup requests for each metric independently. Translation RTF = request wall time / input duration. CPU % = process CPU time / wall time × 100 (100% equals one logical core). System CPU % is whole-device non-idle time. NNRt runs count successful RunSync calls, not graph count.</p></div><div><h3>Scope &amp; limitations</h3><p>Snapshot of HarmonyOS PC tests through December 22, 2026; no server or GPU baseline mixed in. Timing medians from one repeated clip are not population estimates. The corpus baseline includes only measured clips, with telephone text omitted. No hardware NPU percentage, energy measurement or automated quality score.</p></div><div><h3>Provenance</h3><p>Source: local <code>profile_comparison/*.json</code> and <code>profile_results.json</code>, plus explicitly marked smoke observations from the demo. Public read-speech examples from LibriSpeech (CC BY 4.0); telephone benchmark derived from MINDS-14. No recordings, raw device identifiers or local paths are included.</p></div></div>
         <details><summary>Reproduce the benchmark</summary><pre>python3 harmony_demo/profile_demo.py --mode whisper-base --warmup 1 --runs 3 --no-tts
 python3 harmony_demo/profile_demo.py --mode cascade/whisper-small/marian --tts-model piper --warmup 1 --runs 3</pre></details>
